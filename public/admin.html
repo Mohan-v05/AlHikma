@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Management Portal — NCP/ANU/NOCH/AL HIKMA MAHA VIDYALAYA</title>
+  <link rel="icon" type="image/jpeg" href="/assets/school-logo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="admin-topbar">
+      <div class="container admin-topbar-inner">
+        <div style="display:flex;align-items:center;gap:0.85rem;">
+          <img src="/assets/school-logo.jpeg" alt="School Crest" style="width:46px;height:46px;border-radius:10px;border:2px solid var(--gold-400);" />
+          <div>
+            <div style="font-size:0.78rem;color:var(--gold-400);font-weight:700;">
+              வ.ம.மா/அநு/நொச்/அல் ஹிக்மா மகா வித்தியாலயம் • උ.මැ.ප./අනු/නොච්/අල් හික්මා මහා විද්යාලය
+            </div>
+            <div style="font-weight:800;font-size:1.02rem;">
+              NCP/ANU/NOCH/AL HIKMA MAHA VIDYALAYA — School Management Portal
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.65rem;">
+          <a href="/" class="btn btn-outline-light btn-sm">← Public Website</a>
+          <button type="button" id="logoutBtn" class="btn btn-gold btn-sm" style="display:none;">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Login View -->
+    <div id="loginView" class="login-wrapper">
+      <div class="login-card">
+        <div style="text-align:center;margin-bottom:1.25rem;">
+          <img src="/assets/school-logo.jpeg" alt="School Crest" style="width:82px;height:82px;margin:0 auto 0.75rem;border-radius:14px;border:2px solid var(--gold-500);" />
+          <h1 style="margin:0 0 0.25rem;font-size:1.35rem;">School Management Sign In</h1>
+          <p style="margin:0;color:var(--ink-500);font-size:0.9rem;">
+            Add &amp; manage Events, Event Images, Exam Papers, Staff, Achievements, and Vision &amp; Mission.
+          </p>
+        </div>
+
+        <form id="loginForm" style="display:flex;flex-direction:column;gap:0.9rem;">
+          <div class="form-group">
+            <label class="form-label" for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" class="input" value="admin" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="input" required autocomplete="current-password" placeholder="Enter management password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Portal</button>
+        </form>
+
+        <div style="margin-top:1.15rem;padding:0.85rem;border-radius:10px;background:var(--emerald-50);border:1px solid var(--border-subtle);font-size:0.84rem;color:var(--ink-700);">
+          <strong>Default Setup Credentials:</strong><br />
+          Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>AlHikma@1959</code><br />
+          <span style="color:var(--ink-500);">You can change your password anytime under the Security tab.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Authenticated Management Dashboard -->
+    <div id="dashboardView" class="container admin-layout" style="display:none;">
+      <aside class="admin-sidebar">
+        <div style="padding:0.5rem 0.65rem 0.85rem;border-bottom:1px solid var(--border-subtle);margin-bottom:0.65rem;">
+          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-500);font-weight:700;">Signed in as</div>
+          <div id="adminUserLabel" style="font-weight:800;color:var(--emerald-900);">School Management</div>
+        </div>
+        <button type="button" class="admin-tab-btn active" data-tab="events">
+          <span>📅 Events &amp; Images</span>
+          <span class="tag" id="badgeEvents">0</span>
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="papers">
+          <span>📄 Exam Papers</span>
+          <span class="tag" id="badgePapers">0</span>
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="staff">
+          <span>👩‍🏫 Staff Information</span>
+          <span class="tag" id="badgeStaff">0</span>
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="achievements">
+          <span>🏆 Achievements</span>
+          <span class="tag" id="badgeAchievements">0</span>
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="profile">
+          <span>🌟 Vision, Mission &amp; Info</span>
+        </button>
+        <button type="button" class="admin-tab-btn" data-tab="security">
+          <span>🔒 Security &amp; Password</span>
+        </button>
+      </aside>
+
+      <section>
+        <!-- TAB 1: EVENTS & IMAGES -->
+        <div id="tab-events" class="tab-panel">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+              <h2 style="margin:0;font-size:1.3rem;" id="eventFormHeading">Add School Event &amp; Images</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetEventFormBtn" style="display:none;">Cancel Edit</button>
+            </div>
+            <form id="eventForm" class="form-grid">
+              <input type="hidden" id="eventId" />
+              <div class="form-group full">
+                <label class="form-label" for="eventTitle">Event Title *</label>
+                <input type="text" id="eventTitle" class="input" required placeholder="e.g., Annual Inter-House Sports Meet 2026" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="eventDate">Event Date *</label>
+                <input type="date" id="eventDate" class="input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="eventCategory">Category</label>
+                <select id="eventCategory" class="select">
+                  <option value="Academic">Academic</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Cultural">Cultural</option>
+                  <option value="Religious">Religious</option>
+                  <option value="Community">Community</option>
+                  <option value="General">General</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="eventLocation">Location / Venue</label>
+                <input type="text" id="eventLocation" class="input" placeholder="e.g., School Main Hall / Playground" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="eventDescription">Event Description</label>
+                <textarea id="eventDescription" class="textarea" rows="3" placeholder="Describe highlights, chief guests, and outcomes..."></textarea>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="eventImagesInput">Upload Event Images (Multiple Photos Allowed)</label>
+                <input type="file" id="eventImagesInput" class="input" accept="image/*" multiple />
+                <div style="font-size:0.8rem;color:var(--ink-500);">You can select multiple photos at once (JPG, PNG, WebP). You can also add captions below.</div>
+                <div class="upload-preview-list" id="eventImagesPreview"></div>
+              </div>
+
+              <div class="form-group full" style="flex-direction:row;gap:0.75rem;">
+                <button type="submit" class="btn btn-primary" id="saveEventBtn">Save Event</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin:0 0 1rem;">Published School Events</h3>
+            <div class="admin-list" id="adminEventsList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: EXAM PAPERS -->
+        <div id="tab-papers" class="tab-panel" style="display:none;">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+              <h2 style="margin:0;font-size:1.3rem;" id="paperFormHeading">Add Exam Paper</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetPaperFormBtn" style="display:none;">Cancel Edit</button>
+            </div>
+            <form id="paperForm" class="form-grid">
+              <input type="hidden" id="paperId" />
+              <div class="form-group full">
+                <label class="form-label" for="paperTitle">Paper Title *</label>
+                <input type="text" id="paperTitle" class="input" required placeholder="e.g., Grade 11 Mathematics Term 1 Paper" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="paperGrade">Grade / Level *</label>
+                <select id="paperGrade" class="select" required>
+                  <option value="">Select Grade</option>
+                  <option value="Grade 1">Grade 1</option>
+                  <option value="Grade 2">Grade 2</option>
+                  <option value="Grade 3">Grade 3</option>
+                  <option value="Grade 4">Grade 4</option>
+                  <option value="Grade 5">Grade 5</option>
+                  <option value="Grade 6">Grade 6</option>
+                  <option value="Grade 7">Grade 7</option>
+                  <option value="Grade 8">Grade 8</option>
+                  <option value="Grade 9">Grade 9</option>
+                  <option value="Grade 10">Grade 10</option>
+                  <option value="Grade 11">Grade 11</option>
+                  <option value="G.C.E. O/L">G.C.E. O/L</option>
+                  <option value="Grade 12">Grade 12</option>
+                  <option value="Grade 13">Grade 13</option>
+                  <option value="G.C.E. A/L">G.C.E. A/L</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="paperTerm">Term / Type</label>
+                <select id="paperTerm" class="select">
+                  <option value="Term 1">Term 1</option>
+                  <option value="Term 2">Term 2</option>
+                  <option value="Term 3">Term 3</option>
+                  <option value="Model Paper">Model Paper</option>
+                  <option value="Past Paper">Past Paper</option>
+                  <option value="Revision">Revision</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="paperSubject">Subject *</label>
+                <input type="text" id="paperSubject" class="input" required placeholder="e.g., Mathematics, Science, Tamil, English" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="paperYear">Year *</label>
+                <input type="text" id="paperYear" class="input" required value="2026" placeholder="e.g., 2026" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="paperMedium">Medium</label>
+                <select id="paperMedium" class="select">
+                  <option value="Tamil">Tamil</option>
+                  <option value="English">English</option>
+                  <option value="Sinhala">Sinhala</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="paperFileInput">Upload Paper File (PDF, DOC, Image)</label>
+                <input type="file" id="paperFileInput" class="input" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,image/*" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="paperFileUrl">Uploaded File Path or External Link *</label>
+                <input type="text" id="paperFileUrl" class="input" required placeholder="Auto-filled when you upload a file, or paste a URL" />
+                <input type="hidden" id="paperFileName" />
+                <input type="hidden" id="paperFileSize" value="0" />
+              </div>
+              <div class="form-group full" style="flex-direction:row;gap:0.75rem;">
+                <button type="submit" class="btn btn-primary" id="savePaperBtn">Save Exam Paper</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin:0 0 1rem;">Uploaded Exam Papers</h3>
+            <div class="admin-list" id="adminPapersList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: STAFF INFORMATION -->
+        <div id="tab-staff" class="tab-panel" style="display:none;">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+              <h2 style="margin:0;font-size:1.3rem;" id="staffFormHeading">Add Staff Member</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetStaffFormBtn" style="display:none;">Cancel Edit</button>
+            </div>
+            <form id="staffForm" class="form-grid">
+              <input type="hidden" id="staffId" />
+              <div class="form-group">
+                <label class="form-label" for="staffName">Full Name *</label>
+                <input type="text" id="staffName" class="input" required placeholder="e.g., Mr. A. B. Mohamed" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="staffDesignation">Designation / Role *</label>
+                <input type="text" id="staffDesignation" class="input" required placeholder="e.g., Principal, Senior Teacher" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="staffCategory">Category</label>
+                <select id="staffCategory" class="select">
+                  <option value="Administration">Administration</option>
+                  <option value="Academic">Academic</option>
+                  <option value="Non-Academic">Non-Academic</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="staffDepartment">Department / Subjects</label>
+                <input type="text" id="staffDepartment" class="input" placeholder="e.g., Science &amp; Mathematics" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="staffQualification">Qualifications</label>
+                <input type="text" id="staffQualification" class="input" placeholder="e.g., B.Sc, PGDE, SLTS" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="staffSortOrder">Display Order (Lower = First)</label>
+                <input type="number" id="staffSortOrder" class="input" value="100" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="staffEmail">Email (Optional)</label>
+                <input type="email" id="staffEmail" class="input" placeholder="staff@alhikma.edu.lk" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="staffPhone">Phone (Optional)</label>
+                <input type="text" id="staffPhone" class="input" placeholder="+94 ..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="staffPhotoInput">Upload Staff Photo (Optional)</label>
+                <input type="file" id="staffPhotoInput" class="input" accept="image/*" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="staffPhotoUrl">Photo URL (Auto-filled on upload)</label>
+                <input type="text" id="staffPhotoUrl" class="input" placeholder="/uploads/..." />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="staffBio">Short Bio / Responsibilities</label>
+                <textarea id="staffBio" class="textarea" rows="2" placeholder="Optional short introduction..."></textarea>
+              </div>
+              <div class="form-group full" style="flex-direction:row;gap:0.75rem;">
+                <button type="submit" class="btn btn-primary" id="saveStaffBtn">Save Staff Member</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin:0 0 1rem;">Current Staff Directory</h3>
+            <div class="admin-list" id="adminStaffList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: ACHIEVEMENTS -->
+        <div id="tab-achievements" class="tab-panel" style="display:none;">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+              <h2 style="margin:0;font-size:1.3rem;" id="achFormHeading">Add School Achievement</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetAchFormBtn" style="display:none;">Cancel Edit</button>
+            </div>
+            <form id="achForm" class="form-grid">
+              <input type="hidden" id="achId" />
+              <div class="form-group full">
+                <label class="form-label" for="achTitle">Achievement Title *</label>
+                <input type="text" id="achTitle" class="input" required placeholder="e.g., Provincial Science Olympiad 1st Place" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="achCategory">Category</label>
+                <select id="achCategory" class="select">
+                  <option value="Academic">Academic</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Co-Curricular">Co-Curricular</option>
+                  <option value="Cultural">Cultural</option>
+                  <option value="Institutional">Institutional</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="achYear">Year *</label>
+                <input type="text" id="achYear" class="input" required value="2026" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="achDate">Date (Optional)</label>
+                <input type="date" id="achDate" class="input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="achRecipient">Student / Team / Recipient</label>
+                <input type="text" id="achRecipient" class="input" placeholder="e.g., Under-17 Cricket Team / Grade 11 Students" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="achImageInput">Upload Achievement Photo (Optional)</label>
+                <input type="file" id="achImageInput" class="input" accept="image/*" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="achImageUrl">Photo URL (Auto-filled on upload)</label>
+                <input type="text" id="achImageUrl" class="input" placeholder="/uploads/..." />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="achDescription">Description</label>
+                <textarea id="achDescription" class="textarea" rows="3" placeholder="Details of the award, competition level, and recognition..."></textarea>
+              </div>
+              <div class="form-group full" style="flex-direction:row;gap:0.75rem;">
+                <button type="submit" class="btn btn-primary" id="saveAchBtn">Save Achievement</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3 style="margin:0 0 1rem;">School Achievements</h3>
+            <div class="admin-list" id="adminAchList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: VISION, MISSION & PROFILE -->
+        <div id="tab-profile" class="tab-panel" style="display:none;">
+          <div class="panel">
+            <h2 style="margin:0 0 0.35rem;font-size:1.3rem;">Vision, Mission &amp; School Identity</h2>
+            <p style="margin:0 0 1.25rem;color:var(--ink-500);font-size:0.9rem;">
+              Leave Vision or Mission blank if you wish to add them later, or fill in English, Tamil, and/or Sinhala anytime.
+            </p>
+            <form id="profileForm" class="form-grid">
+              <div class="form-group full">
+                <label class="form-label" for="profNameTa">School Name (Tamil)</label>
+                <input type="text" id="profNameTa" class="input" required />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="profNameEn">School Name (English)</label>
+                <input type="text" id="profNameEn" class="input" required />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="profNameSi">School Name (Sinhala)</label>
+                <input type="text" id="profNameSi" class="input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profMotto">School Motto</label>
+                <input type="text" id="profMotto" class="input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profEstd">Established Year</label>
+                <input type="text" id="profEstd" class="input" required />
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="profVisionEn">School Vision (English — optional, can be added later)</label>
+                <textarea id="profVisionEn" class="textarea" rows="2" placeholder="Enter school vision in English..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profVisionTa">School Vision (Tamil — optional)</label>
+                <textarea id="profVisionTa" class="textarea" rows="2" placeholder="பாடசாலை தூரநோக்கு..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profVisionSi">School Vision (Sinhala — optional)</label>
+                <textarea id="profVisionSi" class="textarea" rows="2" placeholder="පාසල් දැක්ම..."></textarea>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="profMissionEn">School Mission (English — optional, can be added later)</label>
+                <textarea id="profMissionEn" class="textarea" rows="2" placeholder="Enter school mission in English..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profMissionTa">School Mission (Tamil — optional)</label>
+                <textarea id="profMissionTa" class="textarea" rows="2" placeholder="பாடசாலை பணி இலக்கு..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profMissionSi">School Mission (Sinhala — optional)</label>
+                <textarea id="profMissionSi" class="textarea" rows="2" placeholder="පාසල් මෙහෙවර..."></textarea>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="profNotice">Top Notice Banner</label>
+                <input type="text" id="profNotice" class="input" placeholder="Announcement shown at top of website..." />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="profPrincipalMsg">Principal / Management Message</label>
+                <textarea id="profPrincipalMsg" class="textarea" rows="3"></textarea>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="profAddress">School Address</label>
+                <input type="text" id="profAddress" class="input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profPhone">Phone</label>
+                <input type="text" id="profPhone" class="input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profEmail">Email</label>
+                <input type="email" id="profEmail" class="input" />
+              </div>
+
+              <div class="form-group full">
+                <button type="submit" class="btn btn-primary">Save Vision, Mission &amp; School Info</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 6: SECURITY -->
+        <div id="tab-security" class="tab-panel" style="display:none;">
+          <div class="panel">
+            <h2 style="margin:0 0 1rem;font-size:1.3rem;">Change Management Password</h2>
+            <form id="passwordForm" class="form-grid" style="max-width:520px;">
+              <div class="form-group full">
+                <label class="form-label" for="currentPassword">Current Password</label>
+                <input type="password" id="currentPassword" class="input" required />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="newPassword">New Password (minimum 6 characters)</label>
+                <input type="password" id="newPassword" class="input" required minlength="6" />
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-primary">Update Password</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

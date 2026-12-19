@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A4F2B"/>
+      <stop offset="100%" stop-color="#042915"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7D358"/>
+      <stop offset="100%" stop-color="#C69214"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg2)"/>
+  <rect x="40" y="40" width="720" height="420" rx="18" fill="none" stroke="url(#gold2)" stroke-width="2" opacity="0.35"/>
+  <g transform="translate(400, 195)">
+    <path d="M-45 -45 H45 V5 C45 36 22 55 0 60 C-22 55 -45 36 -45 5 Z" fill="url(#gold2)"/>
+    <path d="M-45 -32 H-72 C-72 0 -55 15 -45 15" fill="none" stroke="#F7D358" stroke-width="6"/>
+    <path d="M45 -32 H72 C72 0 55 15 45 15" fill="none" stroke="#F7D358" stroke-width="6"/>
+    <rect x="-12" y="58" width="24" height="24" fill="#D4A017"/>
+    <rect x="-38" y="80" width="76" height="14" rx="4" fill="#F7D358"/>
+  </g>
+  <text x="400" y="340" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="1">CHAMPIONSHIP &amp; HONORS</text>
+  <text x="400" y="375" text-anchor="middle" fill="#F7D358" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="3">ESTD. 1959 • NOCHCHIYAGAMA</text>
+</svg>

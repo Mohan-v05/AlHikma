@@ -1,0 +1,15 @@
+{
+  "name": "al-hikma-maha-vidyalaya-website",
+  "version": "1.0.0",
+  "description": "Official school website and management portal for NCP/ANU/NOCH/AL HIKMA MAHA VIDYALAYA",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/server.test.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

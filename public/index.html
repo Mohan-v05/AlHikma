@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCP/ANU/NOCH/AL HIKMA MAHA VIDYALAYA — Duty First</title>
+  <link rel="icon" type="image/jpeg" href="/assets/school-logo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Top Announcement & Language Bar -->
+  <div class="notice-bar">
+    <div class="container notice-bar-inner">
+      <div class="notice-text">
+        <span class="notice-pill" data-i18n="noticeLabel">Notice</span>
+        <span id="noticeBannerText">Welcome to Al Hikma Maha Vidyalaya — Duty First</span>
+      </div>
+      <div class="top-meta-actions">
+        <div class="lang-switcher" role="group" aria-label="Interface Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+          <button type="button" class="lang-btn" data-lang="si">සිංහල</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trilingual Masthead Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="#top" class="brand">
+        <img src="/assets/school-logo.jpeg" alt="Al Hikma Maha Vidyalaya Crest" class="brand-logo" />
+        <div class="brand-names">
+          <span class="brand-name-ta" id="headerNameTa">வ.ம.மா/அநு/நொச்/அல் ஹிக்மா மகா வித்தியாலயம்</span>
+          <span class="brand-name-en" id="headerNameEn">NCP/ANU/NOCH/AL HIKMA MAHA VIDYALAYA</span>
+          <span class="brand-name-si" id="headerNameSi">උ.මැ.ප./අනු/නොච්/අල් හික්මා මහා විද්යාලය</span>
+        </div>
+      </a>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false">
+        Menu ☰
+      </button>
+
+      <nav class="nav-links" id="mainNav">
+        <a href="#vision-mission" class="nav-link" data-i18n="navVision">Vision &amp; Mission</a>
+        <a href="#events" class="nav-link" data-i18n="navEvents">Events</a>
+        <a href="#exam-papers" class="nav-link" data-i18n="navPapers">Exam Papers</a>
+        <a href="#staff" class="nav-link" data-i18n="navStaff">Staff</a>
+        <a href="#achievements" class="nav-link" data-i18n="navAchievements">Achievements</a>
+        <a href="#uniforms" class="nav-link" data-i18n="navUniforms">Uniforms</a>
+        <a href="/admin.html" class="nav-cta" data-i18n="navAdmin">Management Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badges">
+              <span class="motto-badge">★ <span data-i18n="mottoPrefix">School Motto:</span> <span id="heroMotto">DUTY FIRST</span></span>
+              <span class="est-badge">ESTD. <span id="heroEstd">1959</span></span>
+            </div>
+
+            <div class="hero-trilingual">
+              <p class="hero-title-ta" id="heroNameTa">வ.ம.மா/அநு/நொச்/அல் ஹிக்மா மகா வித்தியாலயம்</p>
+              <h1 class="hero-title-en" id="heroNameEn">NCP/ANU/NOCH/AL HIKMA MAHA VIDYALAYA</h1>
+              <p class="hero-title-si" id="heroNameSi">උ.මැ.ප./අනු/නොච්/අල් හික්මා මහා විද්යාලය</p>
+            </div>
+
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+              Serving the Nochchiyagama community in the North Central Province since 1959 — dedicated to academic excellence, character, discipline, and Duty First.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#events" class="btn btn-gold" data-i18n="ctaEvents">Explore School Events</a>
+              <a href="#exam-papers" class="btn btn-outline-light" data-i18n="ctaPapers">Download Exam Papers</a>
+              <a href="/admin.html" class="btn btn-outline-light" data-i18n="ctaPortal">School Management Login</a>
+            </div>
+          </div>
+
+          <div class="hero-crest-card">
+            <img src="/assets/school-logo.jpeg" alt="Official School Crest - Duty First" class="hero-crest-img" />
+            <div class="hero-crest-caption" id="crestMottoCaption">DUTY FIRST • ESTD. 1959</div>
+            <p style="margin: 0.45rem 0 0; font-size: 0.85rem; color: #cfe6d8;">
+              A/ Nochchiyagama Al Hikma Maha Vidyalaya
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-value" id="statEvents">0</div>
+            <div class="stat-label" data-i18n="statEventsLabel">School Events &amp; Galleries</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statPapers">0</div>
+            <div class="stat-label" data-i18n="statPapersLabel">Exam Papers Available</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statStaff">0</div>
+            <div class="stat-label" data-i18n="statStaffLabel">Dedicated Staff Members</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statAchievements">0</div>
+            <div class="stat-label" data-i18n="statAchievementsLabel">School Achievements</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="section section-alt" id="vision-mission">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="eyebrowIdentity">Our Guiding Principles</span>
+            <h2 class="section-title" data-i18n="titleVisionMission">Vision &amp; Mission</h2>
+            <p class="section-desc" data-i18n="descVisionMission">
+              Guided by our school motto "Duty First". Vision and mission statements can be updated directly by school management.
+            </p>
+          </div>
+          <a href="/admin.html#profile" class="btn btn-secondary btn-sm" data-i18n="updateVisionBtn">Update in Management Portal</a>
+        </div>
+
+        <div class="vm-grid">
+          <article class="vm-card">
+            <h3><span>🌟</span> <span data-i18n="visionHeading">School Vision</span></h3>
+            <div id="visionContent"></div>
+          </article>
+
+          <article class="vm-card mission">
+            <h3><span>🎯</span> <span data-i18n="missionHeading">School Mission</span></h3>
+            <div id="missionContent"></div>
+          </article>
+        </div>
+
+        <div class="principal-box" id="principalMessageBox" style="display: none;">
+          <strong style="color: var(--emerald-900); display: block; margin-bottom: 0.35rem;" data-i18n="principalHeading">
+            Message from School Leadership
+          </strong>
+          <p id="principalMessageText" style="margin: 0; color: var(--ink-700);"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- School Events & Photo Gallery Section -->
+    <section class="section" id="events">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="eyebrowEvents">Campus Life</span>
+            <h2 class="section-title" data-i18n="titleEvents">School Events &amp; Photo Gallery</h2>
+            <p class="section-desc" data-i18n="descEvents">
+              Highlights from recent celebrations, sports meets, and academic events. Click any event to view all event images.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chip-group" id="eventCategoryChips">
+            <button type="button" class="chip active" data-category="All">All</button>
+            <button type="button" class="chip" data-category="Academic">Academic</button>
+            <button type="button" class="chip" data-category="Sports">Sports</button>
+            <button type="button" class="chip" data-category="Cultural">Cultural</button>
+            <button type="button" class="chip" data-category="Religious">Religious</button>
+            <button type="button" class="chip" data-category="Community">Community</button>
+          </div>
+          <div class="search-input-wrap">
+            <input type="search" id="eventSearchInput" class="input" placeholder="Search events..." />
+          </div>
+        </div>
+
+        <div class="cards-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Exam Papers Section -->
+    <section class="section section-alt" id="exam-papers">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="eyebrowPapers">Academic Resources</span>
+            <h2 class="section-title" data-i18n="titlePapers">Exam Papers Repository</h2>
+            <p class="section-desc" data-i18n="descPapers">
+              Filter by grade, term, or medium to view and download past term tests, model papers, and revision sheets.
+            </p>
+          </div>
+        </div>
+
+        <div class="paper-filters">
+          <input type="search" id="paperSearchInput" class="input" placeholder="Search by subject, title, or year..." />
+          <select id="paperGradeFilter" class="select">
+            <option value="All">All Grades</option>
+          </select>
+          <select id="paperTermFilter" class="select">
+            <option value="All">All Terms</option>
+          </select>
+          <select id="paperMediumFilter" class="select">
+            <option value="All">All Mediums</option>
+            <option value="Tamil">Tamil</option>
+            <option value="English">English</option>
+            <option value="Sinhala">Sinhala</option>
+          </select>
+        </div>
+
+        <div class="paper-list" id="examPapersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Staff Directory Section -->
+    <section class="section" id="staff">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="eyebrowStaff">Faculty &amp; Administration</span>
+            <h2 class="section-title" data-i18n="titleStaff">School Staff Directory</h2>
+            <p class="section-desc" data-i18n="descStaff">
+              Meet the dedicated administration, teachers, and support staff guiding our students every day.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chip-group" id="staffCategoryChips">
+            <button type="button" class="chip active" data-category="All">All Staff</button>
+            <button type="button" class="chip" data-category="Administration">Administration</button>
+            <button type="button" class="chip" data-category="Academic">Academic</button>
+            <button type="button" class="chip" data-category="Non-Academic">Non-Academic</button>
+          </div>
+          <div class="search-input-wrap">
+            <input type="search" id="staffSearchInput" class="input" placeholder="Search staff name, role, or subject..." />
+          </div>
+        </div>
+
+        <div class="cards-grid" id="staffGrid"></div>
+      </div>
+    </section>
+
+    <!-- School Achievements Section -->
+    <section class="section section-alt" id="achievements">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="eyebrowAchievements">Pride of Al Hikma</span>
+            <h2 class="section-title" data-i18n="titleAchievements">School Achievements</h2>
+            <p class="section-desc" data-i18n="descAchievements">
+              Celebrating excellence in academics, athletics, co-curricular competitions, and community honors.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chip-group" id="achCategoryChips">
+            <button type="button" class="chip active" data-category="All">All</button>
+            <button type="button" class="chip" data-category="Academic">Academic</button>
+            <button type="button" class="chip" data-category="Sports">Sports</button>
+            <button type="button" class="chip" data-category="Co-Curricular">Co-Curricular</button>
+            <button type="button" class="chip" data-category="Cultural">Cultural</button>
+            <button type="button" class="chip" data-category="Institutional">Institutional</button>
+          </div>
+          <div class="search-input-wrap">
+            <input type="search" id="achSearchInput" class="input" placeholder="Search achievements or year..." />
+          </div>
+        </div>
+
+        <div class="cards-grid" id="achievementsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Official School Uniform Guidelines Section -->
+    <section class="section" id="uniforms">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="eyebrowUniforms">Discipline &amp; Identity</span>
+            <h2 class="section-title" data-i18n="titleUniforms">Official School Uniform Specifications</h2>
+            <p class="section-desc" data-i18n="descUniforms">
+              Click either uniform chart to inspect the detailed measurements and dress code guidelines.
+            </p>
+          </div>
+        </div>
+
+        <div class="uniform-grid">
+          <div class="uniform-card">
+            <img src="/assets/boys-uniform.jpeg" alt="Boys School Uniform Specification" data-lightbox-img="/assets/boys-uniform.jpeg" data-lightbox-title="Boys School Uniform Specification" />
+            <div class="uniform-caption">
+              <div>
+                <strong>Boys Uniform Standard</strong>
+                <div style="font-size: 0.85rem; color: var(--ink-500);">மாணவர்களின் சீருடை அமைப்பு மாதிரி</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-lightbox-img="/assets/boys-uniform.jpeg" data-lightbox-title="Boys School Uniform Specification">View Full Chart</button>
+            </div>
+          </div>
+
+          <div class="uniform-card">
+            <img src="/assets/girls-uniform.jpeg" alt="Girls School Uniform Specification" data-lightbox-img="/assets/girls-uniform.jpeg" data-lightbox-title="Girls School Uniform Specification" />
+            <div class="uniform-caption">
+              <div>
+                <strong>Girls Uniform Standard</strong>
+                <div style="font-size: 0.85rem; color: var(--ink-500);">மாணவிகளின் சீருடை அமைப்பு மாதிரி</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-lightbox-img="/assets/girls-uniform.jpeg" data-lightbox-title="Girls School Uniform Specification">View Full Chart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.9rem;">
+            <img src="/assets/school-logo.jpeg" alt="School Logo" style="width: 56px; height: 56px; border-radius: 10px; border: 2px solid var(--gold-500);" />
+            <div>
+              <div style="color: var(--gold-400); font-weight: 800; font-size: 0.85rem;">MOTTO: <span id="footerMotto">DUTY FIRST</span> • ESTD. 1959</div>
+              <div style="font-weight: 800; color: #fff;">AL HIKMA MAHA VIDYALAYA</div>
+            </div>
+          </div>
+          <div style="font-size: 0.9rem; line-height: 1.75; color: #d8ebe0;">
+            <div id="footerNameTa">வ.ம.மா/அநு/நொச்/அல் ஹிக்மா மகா வித்தியாலயம்</div>
+            <div id="footerNameEn">NCP/ANU/NOCH/AL HIKMA MAHA VIDYALAYA</div>
+            <div id="footerNameSi">උ.මැ.ප./අනු/නොච්/අල් හික්මා මහා විද්යාලය</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="margin: 0 0 0.75rem; color: var(--gold-400);">Quick Navigation</h4>
+          <div style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.92rem;">
+            <a href="#vision-mission">Vision &amp; Mission</a>
+            <a href="#events">School Events &amp; Gallery</a>
+            <a href="#exam-papers">Exam Papers</a>
+            <a href="#staff">Staff Directory</a>
+            <a href="#achievements">Achievements</a>
+            <a href="/admin.html" style="color: var(--gold-400); font-weight: 700;">Management Portal →</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="margin: 0 0 0.75rem; color: var(--gold-400);">School Contact</h4>
+          <div style="font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.45rem;" id="footerContact">
+            <div id="footerAddress">Nochchiyagama, Anuradhapura District, North Central Province, Sri Lanka</div>
+            <div id="footerPhone"></div>
+            <div id="footerEmail"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> NCP/ANU/NOCH/AL HIKMA MAHA VIDYALAYA. All rights reserved.</span>
+        <span>Duty First • Est. 1959</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox / Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="margin: 0; font-size: 1.2rem;">Details</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

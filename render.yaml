@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: al-hikma-maha-vidyalaya
+    runtime: node
+    plan: free
+    buildCommand: echo "Zero external npm dependencies - ready"
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: school-media
+      - key: ADMIN_DEFAULT_PASSWORD
+        sync: false
