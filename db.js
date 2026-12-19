@@ -134,10 +134,19 @@ export function createDatabase(dbPath) {
   return db;
 }
 
+export function resolveInitialAdminPassword() {
+  const configured = (process.env.ADMIN_DEFAULT_PASSWORD || '').trim();
+  if (configured) return configured;
+  const generated = crypto.randomBytes(12).toString('base64url');
+  console.log(`[Setup] Initial admin password generated for username "admin": ${generated}`);
+  console.log('[Setup] Sign in at /admin.html and change it anytime in Security & Password.');
+  return generated;
+}
+
 function seedInitialData(db) {
   const existingAdmin = db.prepare('SELECT id FROM users WHERE username = ?').get('admin');
   if (!existingAdmin) {
-    const defaultPass = process.env.ADMIN_DEFAULT_PASSWORD || 'AlHikma@1959';
+    const defaultPass = resolveInitialAdminPassword();
     db.prepare(
       'INSERT INTO users (username, password_hash, display_name, role) VALUES (?, ?, ?, ?)'
     ).run('admin', hashPassword(defaultPass), 'School Management', 'admin');

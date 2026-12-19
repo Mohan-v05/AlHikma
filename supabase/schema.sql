@@ -124,3 +124,9 @@ ALTER TABLE public.event_images ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.exam_papers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.staff ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.achievements ENABLE ROW LEVEL SECURITY;
+
+-- Grant explicit privileges to Supabase backend service_role
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT EXECUTE ON FUNCTION public.increment_exam_paper_downloads(BIGINT) TO service_role;

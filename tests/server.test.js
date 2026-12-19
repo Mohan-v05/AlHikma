@@ -66,6 +66,7 @@ describe('Al Hikma Maha Vidyalaya API & Website Tests', () => {
   let sessionCookie = '';
 
   before(() => {
+    process.env.ADMIN_DEFAULT_PASSWORD = 'test-admin-password-1';
     tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'alhikma-test-'));
     app = createApp({
       dbPath: path.join(tempDir, 'school.db'),
@@ -127,7 +128,7 @@ describe('Al Hikma Maha Vidyalaya API & Website Tests', () => {
   it('authenticates management login and verifies session', async () => {
     const loginRes = await invoke(app.handleRequest, 'POST', '/api/auth/login', {
       headers: { 'Content-Type': 'application/json' },
-      body: { username: 'admin', password: 'AlHikma@1959' }
+      body: { username: 'admin', password: process.env.ADMIN_DEFAULT_PASSWORD }
     });
     assert.equal(loginRes.status, 200);
     const setCookie = loginRes.headers['set-cookie'];
@@ -412,6 +413,7 @@ describe('Supabase Store Adapter & Render Cloud Integration Tests', () => {
   }
 
   it('initializes bucket & school profile, uploads to Supabase Storage, and runs full API flow', async () => {
+    process.env.ADMIN_DEFAULT_PASSWORD = 'test-supabase-admin-pw';
     const supabaseStore = createSupabaseStore({
       url: 'https://demo.supabase.co',
       serviceKey: 'test-service-key',
@@ -434,7 +436,7 @@ describe('Supabase Store Adapter & Render Cloud Integration Tests', () => {
 
     const loginRes = await invoke(app.handleRequest, 'POST', '/api/auth/login', {
       headers: { 'Content-Type': 'application/json' },
-      body: { username: 'admin', password: 'AlHikma@1959' }
+      body: { username: 'admin', password: process.env.ADMIN_DEFAULT_PASSWORD }
     });
     assert.equal(loginRes.status, 200);
     const cookie = loginRes.headers['set-cookie'].split(';')[0];

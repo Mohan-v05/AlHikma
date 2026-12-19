@@ -35,7 +35,7 @@ npm start
 - Management Portal: `http://localhost:3000/admin.html`
 - Default Management Credentials:
   - Username: `admin`
-  - Password: `AlHikma@1959` *(change anytime inside the Security tab)*
+  - Password: set via the `ADMIN_DEFAULT_PASSWORD` environment variable (if not set locally, a one-time random password is generated and printed in the server startup logs; change anytime inside the **Security & Password** tab).
 
 ## Free Cloud Hosting with Supabase + Render
 

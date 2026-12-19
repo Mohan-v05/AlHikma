@@ -1,4 +1,4 @@
-import { hashPassword } from './db.js';
+import { hashPassword, resolveInitialAdminPassword } from './db.js';
 
 export function createSupabaseStore({
   url,
@@ -96,7 +96,7 @@ export function createSupabaseStore({
   async function ensureSeedData() {
     const existingAdmin = await rest('users?username=eq.admin&select=id&limit=1');
     if (!Array.isArray(existingAdmin) || existingAdmin.length === 0) {
-      const defaultPass = process.env.ADMIN_DEFAULT_PASSWORD || 'AlHikma@1959';
+      const defaultPass = resolveInitialAdminPassword();
       await rest('users', {
         method: 'POST',
         body: JSON.stringify({
